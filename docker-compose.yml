@@ -1,0 +1,25 @@
+services:
+  tiptap-server:
+    build: .
+    container_name: tiptap-server
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "1234:1234"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: tiptap-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
